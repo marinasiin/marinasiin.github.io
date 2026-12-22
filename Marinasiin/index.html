@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marinasi.in – Ga perlu ngulek, tinggal cemplung</title>
+<meta name="description" content="Ayam dan ikan yang sudah dibumbui, ada pack hemat, pack keluarga, dan paket bundling. Tinggal masak, tanpa ribet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#top">Marinasi<span>.in</span></a>
+  <nav>
+    <a href="#produk">Produk</a>
+    <a href="#keunggulan">Keunggulan</a>
+    <a href="#cara-pesan">Cara pesan</a>
+  </nav>
+  <button class="btn btn-red" id="navWa">Pesan via WhatsApp</button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <span class="chip">Olahan marinasi siap masak</span>
+      <h1>Ga perlu ngulek, tinggal cemplung, tanpa ribet.</h1>
+      <p>Ayam dan ikan yang sudah dibumbui, tersedia pack hemat, pack keluarga, dan paket bundling. Hemat waktu di dapur, rasanya sudah meresap.</p>
+      <div class="actions">
+        <a class="btn btn-red" href="#produk">Belanja sekarang</a>
+        <a class="btn btn-outline" href="#cara-pesan">Cara pesan</a>
+      </div>
+    </div>
+    <div class="hero-img ph media">
+      <img src="img/hero.jpg" alt="Produk Marinasi.in siap masak" onerror="this.remove()">
+    </div>
+  </section>
+
+  <section class="why" id="keunggulan">
+    <h2>Kenapa pilih Marinasi.in</h2>
+    <div class="why-grid">
+      <article><h3>Bumbu sudah meresap</h3><p>Bahan sudah direndam, jadi kamu tidak perlu menyiapkan bumbu dari awal.</p></article>
+      <article><h3>Praktis disimpan</h3><p>Dikemas vakum agar bumbu terkunci dan tidak bau amis. Simpan di freezer, keluarkan saat ingin memasak.</p></article>
+      <article><h3>Banyak pilihan rasa</h3><p>Ayam ungkep kuning, bakar pedes manis, bawang putih, ikan nila, dan lele dengan bumbu yang sudah meresap.</p></article>
+    </div>
+  </section>
+
+  <section class="products" id="produk">
+    <div class="products-head">
+      <div>
+        <h2>Produk kami</h2>
+        <p class="sub">Pilih bahan, tambah ke pesanan.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter kategori">
+        <button class="filter active" data-cat="Semua">Semua</button>
+        <button class="filter" data-cat="Ayam">Ayam</button>
+        <button class="filter" data-cat="Ikan">Ikan</button>
+        <button class="filter" data-cat="Paket Bundling">Paket Bundling</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="steps" id="cara-pesan">
+    <h2>Cara pesan</h2>
+    <ol>
+      <li><h3>Pilih produk</h3><p>Pilih olahan favoritmu dan tentukan jumlahnya.</p></li>
+      <li><h3>Kirim pesanan</h3><p>Klik tombol WhatsApp, kirim daftar pesanan dan alamat.</p></li>
+      <li><h3>Terima &amp; masak</h3><p>Pesanan dikirim. Simpan di freezer, masak kapan saja.</p></li>
+    </ol>
+    <button class="btn btn-cream" id="stepsWa">Pesan via WhatsApp</button>
+  </section>
+</main>
+
+<footer class="foot">
+  <span id="footAddr"></span>
+  <span id="footHours"></span>
+  <a id="footIg" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+</footer>
+
+<!-- Keranjang -->
+<button class="cart-fab" id="cartFab" aria-label="Buka pesanan" hidden>
+  Pesanan <b id="cartCount">0</b>
+</button>
+<aside class="drawer" id="drawer" aria-hidden="true" inert>
+  <div class="drawer-head">
+    <h3>Pesanan kamu</h3>
+    <button class="close" id="closeDrawer" aria-label="Tutup">&times;</button>
+  </div>
+  <ul id="cartList"></ul>
+  <div class="drawer-foot">
+    <div class="total"><span>Total</span><b id="cartTotal">Rp 0</b></div>
+    <button class="btn btn-red wide" id="checkout">Kirim via WhatsApp</button>
+    <button class="link" id="clearCart">Kosongkan pesanan</button>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
