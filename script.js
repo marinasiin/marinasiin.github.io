@@ -9,8 +9,10 @@ const IKAN = ["Nila","Lele"];
 const PRODUCTS = [
   { id:1, img:"img/PACK HEMAT.png", cat:"Ayam", name:"Ayam Marinasi – Pack Hemat", desc:"Isi 2 potong, pas untuk satu dua porsi. Pilih bumbu favoritmu, tinggal masak.", weight:"isi 2 potong", price:16000,
     choices:[{label:"Pilih bumbu", opts:AYAM}] },
-  { id:3, img:"img/IKAN NILA BUMBU KUNING.png", cat:"Ikan", name:"Ikan Nila Bumbu Kuning", desc:"Nila segar dengan bumbu kuning yang meresap. Tinggal goreng.", weight:"isi 2 potong/ekor", price:23000 },
-  { id:4, img:"img/LELE OKE LE.jpg", cat:"Ikan", name:"Lele Bumbu Kuning", desc:"Lele segar dengan bumbu kuning yang meresap. Tinggal goreng.", weight:"isi 2 ekor (1 kg isi 8–10 ekor)", price:15000 },
+  { id:3, img:"img/IKAN NILA BUMBU KUNING.png", cat:"Ikan", name:"Ikan Nila Bumbu Kuning", desc:"Nila segar dengan bumbu kuning yang meresap. Tinggal goreng.", weight:"isi 2 / 4 ekor", price:23000, price4:42000,
+    choices:[{label:"Pilih isi", opts:["Isi 2 ekor","Isi 4 ekor"]}] },
+  { id:4, img:"img/LELE OKE LE.jpg", cat:"Ikan", name:"Lele Bumbu Kuning", desc:"Lele segar dengan bumbu kuning yang meresap. Tinggal goreng.", weight:"isi 2 / 4 ekor (1 kg isi 8–10 ekor)", price:15000, price4:27000,
+    choices:[{label:"Pilih isi", opts:["Isi 2 ekor","Isi 4 ekor"]}] },
   { id:2, img:"img/AYAM UNGKEP.jpg", cat:"Ayam", name:"Ayam Marinasi – Pack Keluarga", desc:"Isi 4 potong, cukup untuk makan bersama. Pilih bumbu favoritmu, tinggal masak.", weight:"isi 4 potong", price:28000,
     choices:[{label:"Pilih bumbu", opts:AYAM}] },
   { id:5, img:"img/ANAK KOST.png", cat:"Paket Bundling", name:"Bundling Anak Kos (Combo Personal)", desc:"1 pack ayam isi 2 potong + 1 pack ikan.", weight:"1 ayam + 1 ikan", price:30000, priceNila:37000, save:"Lele hemat Rp1.000 · Nila hemat Rp2.000",
@@ -27,7 +29,11 @@ const PRODUCTS = [
 /* =============================================== */
 
 const rupiah = n => "Rp " + n.toLocaleString("id-ID");
-const priceOf = (p, v) => p.priceNila && v.includes("Nila") ? p.priceNila : p.price;
+const priceOf = (p, v) => {
+  if (p.price4 && v.includes("Isi 4 ekor")) return p.price4;
+  if (p.priceNila && v.includes("Nila")) return p.priceNila;
+  return p.price;
+};
 const $ = id => document.getElementById(id);
 let cart = {};          // { "id|pilihan1|pilihan2": qty }
 let category = "Semua";
@@ -56,7 +62,7 @@ function renderProducts(){
             </label>`).join("")}
           ${p.save ? `<div class="save">${p.save}</div>` : ""}
           <div class="buy">
-            <span class="price">${p.priceNila ? "Lele " + rupiah(p.price) + "<br>Nila " + rupiah(p.priceNila) : rupiah(p.price)}</span>
+            <span class="price">${p.price4 ? "Isi 2: " + rupiah(p.price) + "<br>Isi 4: " + rupiah(p.price4) : p.priceNila ? "Lele " + rupiah(p.price) + "<br>Nila " + rupiah(p.priceNila) : rupiah(p.price)}</span>
             <button class="add" data-id="${p.id}">Tambah</button>
           </div>
         </div>
